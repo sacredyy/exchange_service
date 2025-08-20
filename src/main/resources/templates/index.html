@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Exchange Rates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-primary mb-3">
+                    <i class="bi bi-currency-exchange me-3"></i>
+                    Currency Exchange Rates
+                </h1>
+                <p class="lead text-muted">Real-time exchange rates</p>
+            </div>
+
+            <!-- Base Currency Info -->
+            <div class="alert alert-success text-center mb-4" role="alert">
+                <h4 class="alert-heading">
+                    <i class="bi bi-cash-coin me-2"></i>
+                    Base Currency: <span th:text="${code}">PLN</span>
+                </h4>
+                <p class="mb-0">All rates show how much foreign currency you get for 1 <span th:text="${code}">PLN</span></p>
+            </div>
+
+            <!-- Currency Rates Table -->
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-table me-2"></i>
+                        Exchange Rates
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div th:if="${!#lists.isEmpty(currencies)}">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3"
+                                 th:each="entry : ${currencies}">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width: 50px; height: 50px; font-weight: bold; font-size: 1.1em;"
+                                         th:text="${#strings.substring(entry.key.toString(), 0, 2)}">
+                                        CU
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold text-dark" th:text="${entry.key}">Currency</h6>
+                                        <small class="text-muted" th:switch="${entry.key}">
+                                            <span th:case="'USD'">US Dollar</span>
+                                            <span th:case="'EUR'">Euro</span>
+                                            <span th:case="'GBP'">British Pound</span>
+                                            <span th:case="'UAH'">Ukrainian Hryvnia</span>
+                                            <span th:case="'CZK'">Czech Koruna</span>
+                                            <span th:case="'CHF'">Swiss Franc</span>
+                                            <span th:case="'JPY'">Japanese Yen</span>
+                                            <span th:case="'CAD'">Canadian Dollar</span>
+                                            <span th:case="'AUD'">Australian Dollar</span>
+                                            <span th:case="'SEK'">Swedish Krona</span>
+                                            <span th:case="'NOK'">Norwegian Krone</span>
+                                            <span th:case="'DKK'">Danish Krone</span>
+                                            <span th:case="'HUF'">Hungarian Forint</span>
+                                            <span th:case="'RON'">Romanian Leu</span>
+                                            <span th:case="*" th:text="${entry.key}">Currency Name</span>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <h5 class="mb-0 text-success fw-bold"
+                                        th:text="${#numbers.formatDecimal(entry.value, 1, 4)}">
+                                        Rate
+                                    </h5>
+                                    <small class="text-muted">per 1 <span th:text="${code}">PLN</span></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(currencies)}" class="text-center py-5">
+                        <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 3rem;"></i>
+                        <h4 class="mt-3 text-muted">No Exchange Rates Available</h4>
+                        <p class="text-muted">Please try again later</p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer bg-light text-center">
+                    <small class="text-muted">
+                        <i class="bi bi-clock me-1"></i>
+                        Last updated: <span id="currentTime"></span>
+                    </small>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Display current time
+    document.getElementById('currentTime').textContent = new Date().toLocaleString();
+</script>
+</body>
+</html>
